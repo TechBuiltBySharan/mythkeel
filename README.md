@@ -4,6 +4,8 @@
 
 *Test the build you're about to ship.*
 
+[Explore the Mythkeel website and engineering field notes](https://mythkeel.vercel.app/).
+
 Mythkeel brings together three independent developer tools for deterministic, local-first quality assurance: a test runner, a browser driver, and a stateful external-service simulator. Use each independently, or combine them as the ecosystem grows.
 
 ## The universe

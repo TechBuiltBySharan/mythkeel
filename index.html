@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Replay browser and API tests, capture actionable failure evidence, and simulate external services with Mythkeel’s open-source QA toolkit.">
+<meta name="theme-color" content="#111416">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mythkeel">
+<meta property="og:title" content="Mythkeel — Open-source QA tools for repeatable tests">
+<meta property="og:description" content="Replay browser and API tests, capture actionable failure evidence, and simulate external services with Mythkeel’s open-source QA toolkit.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mythkeel — Open-source QA tools for repeatable tests">
+<meta name="twitter:description" content="Replay browser and API tests, capture actionable failure evidence, and simulate external services with Mythkeel’s open-source QA toolkit.">
+<link rel="canonical" href="https://mythkeel.vercel.app/">
+<meta property="og:url" content="https://mythkeel.vercel.app/">
+<title>Mythkeel — Open-source QA tools for repeatable tests</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"BuiltBySharan","url":"https://www.builtbysharan.com/"},{"@type":"WebSite","name":"Mythkeel","description":"Open-source quality assurance tools for test orchestration, browser control, and external-service simulation.","publisher":{"@type":"Organization","name":"BuiltBySharan","url":"https://www.builtbysharan.com/"},"url":"https://mythkeel.vercel.app/"},{"@type":"SoftwareApplication","name":"GhostRun","applicationCategory":"DeveloperApplication","description":"Node.js CLI for replaying browser, API, and load tests.","url":"https://github.com/TechBuiltBySharan/ghostrun"}]}</script>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+<a class="wordmark" href="#" aria-label="Mythkeel home">MYTHKEEL<span>.</span></a>
+<nav aria-label="Main"><a href="#tools">Tools</a><a href="#experiments">Benchmarks</a><a href="/blog/">Blog</a></nav>
+<a class="source" href="https://github.com/TechBuiltBySharan/mythkeel">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="hero-title">
+<div class="hero-copy">
+<p class="eyebrow"><span class="pip"></span> OPEN-SOURCE QA TOOLS</p>
+<h1 id="hero-title">Test the build<br class="desktop"> you’re about to <em>ship.</em></h1>
+<p class="intro">Replay the paths that matter. See exactly where they break. Recreate the external service failures you can’t wait for in production.</p>
+<div class="hero-links"><a class="button primary" href="https://github.com/TechBuiltBySharan/ghostrun#quick-start">Start with GhostRun <span aria-hidden="true">↗</span></a><a class="plain" href="#tools">Explore the stack <span aria-hidden="true">↓</span></a></div>
+<p class="byline">THREE INDEPENDENT TOOLS <span aria-hidden="true">/</span> BUILT BY <a href="https://www.builtbysharan.com/">BUILTBYSHARAN</a></p>
+</div>
+<div class="console" aria-labelledby="demo-title">
+<div class="console-top"><span class="console-window" aria-hidden="true"><i></i><i></i><i></i></span><span id="demo-title">CHECKOUT / SUITE EXPLORER</span><span class="console-kind">DEMO</span></div>
+<div class="console-controls" hidden role="group" aria-label="Choose a synthetic checkout outcome">
+<button type="button" aria-pressed="false" data-demo="pass">Passing path</button>
+<button type="button" aria-pressed="true" data-demo="fail">Failing assertion</button>
+</div>
+<div class="console-body" id="demo-output" aria-live="polite" aria-atomic="true">
+<ol class="run-steps">
+<li><span class="step-id">01</span><span class="step-label">Open checkout</span><span class="status good">PASS</span></li>
+<li><span class="step-id">02</span><span class="step-label">Submit order</span><span class="status good">PASS</span></li>
+<li><span class="step-id">03</span><span class="step-label">Verify confirmation</span><span class="status bad">FAIL</span></li>
+</ol>
+<div class="assertion bad" id="demo-message">Expected “Order confirmed” · Found “Checkout”</div>
+<div class="evidence" id="demo-evidence"><span>JUnit report</span><span>Failure screenshot</span></div>
+</div>
+<p class="console-foot">Illustrative output · no live test runs here.</p>
+</div>
+</section>
+<section class="signal" aria-label="Why Mythkeel"><div class="wrap signal-inner">
+<div><span>01 / REPEAT</span><p>Turn release checks into routines.</p></div>
+<div><span>02 / EXPLAIN</span><p>Get evidence, not just a red light.</p></div>
+<div><span>03 / RECREATE</span><p>Make rare integration failures testable.</p></div>
+</div></section>
+<section id="tools" class="tools section wrap" aria-labelledby="tools-title">
+<div class="section-head"><p class="eyebrow"><span class="pip cyan"></span> 01 / THE TOOLKIT</p><h2 id="tools-title">Pick the layer you need.</h2><p>Start with one. The tools have their own repos, workflows, and release status.</p></div>
+<div class="tool-switch" role="group" aria-label="Jump to a tool"><a href="#ghostrun">01 GhostRun</a><a href="#wisphelm">02 Wisphelm</a><a href="#atlas">03 Atlas</a></div>
+<div class="tool-grid">
+<article id="ghostrun" class="tool">
+<div class="tool-top"><span class="ident">01 / RUN</span><span class="badge stable">Existing Node CLI</span></div>
+<div class="schematic run" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<h3>GhostRun</h3><p class="tool-promise">Replay critical paths. Keep the evidence.</p>
+<p>Orchestrate browser, API, and load tests, then bring the results into CI. Get JUnit, step timings, and failure screenshots instead of guessing what went wrong.</p>
+<p class="tool-detail">The Node CLI uses Playwright by default and offers MCP for coding agents. A Blood-native runner is an opt-in experiment.</p>
+<a class="tool-link" href="https://github.com/TechBuiltBySharan/ghostrun">View GhostRun <span aria-hidden="true">↗</span></a>
+</article>
+<article id="wisphelm" class="tool">
+<div class="tool-top"><span class="ident">02 / DRIVE</span><span class="badge">Experimental</span></div>
+<div class="schematic drive" aria-hidden="true"><span></span><span></span><span></span></div>
+<h3>Wisphelm</h3><p class="tool-promise">Drive real Chromium from native code.</p>
+<p>Navigate, fill, click, assert, and take screenshots through the Chrome DevTools Protocol. Useful for experimenting with smaller browser-control overhead.</p>
+<p class="tool-detail">Blood-native, source-built, and verified on local Linux x86-64 fixtures. It drives Chromium; it isn’t a new browser engine.</p>
+<a class="tool-link" href="https://github.com/TechBuiltBySharan/ghostrun/tree/experiment/wisphelm-blood/experiments/wisphelm-blood">Inspect Wisphelm <span aria-hidden="true">↗</span></a>
+</article>
+<article id="atlas" class="tool">
+<div class="tool-top"><span class="ident">03 / SIMULATE</span><span class="badge stable">Independent project</span></div>
+<div class="schematic simulate" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<h3>Atlas</h3><p class="tool-promise">Rehearse the failure before it’s real.</p>
+<p>Model provider state, move virtual time, and send delayed or duplicate callbacks. Try payment or message failures without relying on a live provider.</p>
+<p class="tool-detail">Independent Node.js/TypeScript simulator for Razorpay- and WhatsApp-compatible APIs. Blood scheduler research is planned, not released.</p>
+<a class="tool-link" href="https://github.com/TechBuiltBySharan/atlas">Explore Atlas <span aria-hidden="true">↗</span></a>
+</article>
+</div>
+</section>
+<section id="experiments" class="experiment section" aria-labelledby="bench-title"><div class="wrap">
+<div class="section-head"><p class="eyebrow"><span class="pip"></span> 02 / THE EXPERIMENTS</p><h2 id="bench-title">Four paths. Measured fairly.</h2><p>Use the existing GhostRun + Playwright workflow today. The source-built alternatives are for experiments, not a change to the published default.</p></div>
+<div class="bench">
+<div class="bench-top"><div><div class="ident">BENCHMARK / CLI ELAPSED TIME</div><h3>Fixture medians</h3></div><div class="bench-switch" hidden role="group" aria-label="Choose a benchmark fixture"><button type="button" data-suite="simple" aria-pressed="true">13 actions</button><button type="button" data-suite="complex" aria-pressed="false">30 actions</button></div></div>
+<div class="bench-body" id="benchmark-output" aria-live="polite" aria-atomic="true">
+<p id="bench-caption">Simple fixture · 8 trials per combination · lower is faster</p>
+<div class="bench-row"><div class="bench-key"><b>Regular + Playwright</b><span>Existing default</span></div><div class="bar-track" aria-hidden="true"><i style="--size:85.7%"></i></div><strong class="time">1.98 s</strong></div>
+<div class="bench-row"><div class="bench-key"><b>Regular + Wisphelm</b><span>Experimental driver</span></div><div class="bar-track" aria-hidden="true"><i style="--size:71.9%"></i></div><strong class="time">1.66 s</strong></div>
+<div class="bench-row"><div class="bench-key"><b>Blood + Playwright</b><span>Experimental runner</span></div><div class="bar-track" aria-hidden="true"><i style="--size:100%"></i></div><strong class="time">2.31 s</strong></div>
+<div class="bench-row highlight"><div class="bench-key"><b>Blood + Wisphelm</b><span>Both experimental</span></div><div class="bar-track" aria-hidden="true"><i style="--size:21.2%"></i></div><strong class="time">0.49 s</strong></div>
+</div>
+<p class="bench-note">Same Linux test machine, pinned sandboxed Chromium and identical fixtures within each comparison. Fresh CLI and browser processes; timings include browser startup, exit, and report writing. These are fixture results, not general performance promises.</p>
+<div class="bench-links"><a href="https://github.com/TechBuiltBySharan/ghostrun/tree/experiment/ghostrun-driver-comparison/docs/benchmarks/ghostrun-four-way">Short workload &amp; raw data ↗</a><a href="https://github.com/TechBuiltBySharan/ghostrun/blob/experiment/ghostrun-driver-comparison/docs/benchmarks/ghostrun-four-way/COMPLEX.md">Complex workload &amp; limits ↗</a><a href="https://github.com/TechBuiltBySharan/ghostrun/blob/experiment/ghostrun-driver-comparison/experiments/regular-comparison/MYTHKEEL.md">Choose a runner and driver ↗</a></div>
+</div>
+<details class="fineprint"><summary>What’s verified, and what isn’t?</summary><div>
+<p>GhostRun’s two runners and both drivers have been tested together on synthetic fixtures. A full three-product integration with Atlas hasn’t been verified. Wisphelm 0.0.4 passed the untouched complex fixture after a delayed form field exposed a readiness problem in 0.0.3. The short and complex benchmarks used those corresponding versions.</p>
+<p><a href="https://github.com/anomalyco/blood">Blood</a> is an independent, MIT-licensed, pre-alpha native language developed by Anomaly. There’s no affiliation. Its <a href="https://github.com/anomalyco/blood/security">security guidance</a> describes unaudited TLS/crypto and compiler limitations. The experiments are not intended for authenticated production testing.</p>
+<p><a href="https://github.com/TechBuiltBySharan/ghostrun/issues/61">Follow the quality gates ↗</a></p>
+</div></details>
+<noscript><p>Without JavaScript, the complex fixture medians (4 trials each) are 5.80 s, 4.00 s, 6.45 s, and 3.21 s in the order shown above.</p></noscript>
+</div></section>
+<section class="journal section" id="journal" aria-labelledby="journal-title"><div class="wrap"><div class="section-head"><p class="eyebrow"><span class="pip cyan"></span> 03 / FIELD NOTES</p><h2 id="journal-title">How we think about quality.</h2><p>Practical notes on reproducible tests, browser automation, and simulations that expose real failure modes.</p></div><ul class="journal-list">
+<li><a href="/blog/deterministic-qa/"><span class="ident">01 / QA</span><span class="essay-name">Why deterministic QA comes before AI-powered testing</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="/blog/native-browser-automation/"><span class="ident">02 / BROWSER</span><span class="essay-name">Native Chromium automation versus Playwright: what our benchmarks taught us</span><span aria-hidden="true">↗</span></a></li>
+<li><a href="/blog/stateful-api-simulation/"><span class="ident">03 / SERVICES</span><span class="essay-name">Testing payment webhooks with stateful API simulation, not just static mocks</span><span aria-hidden="true">↗</span></a></li>
+</ul><p style="margin-top:1rem"><a class="tool-link" href="/blog/">Browse all field notes ↗</a></p></div></section>
+<section class="outro wrap" aria-label="Get started"><div><p class="eyebrow"><span class="pip cyan"></span> START WITH ONE WORKFLOW</p><h2>Give your next release a test.</h2></div><a class="button primary" href="https://github.com/TechBuiltBySharan/ghostrun#quick-start">Read the GhostRun quickstart ↗</a></section>
+</main>
+<footer class="foot"><div class="wrap"><a class="wordmark" href="#">MYTHKEEL<span>.</span></a><p>Open-source QA tools by <a href="https://www.builtbysharan.com/">BuiltBySharan</a>.</p><a href="/blog/">Field notes</a><a class="source" href="https://github.com/TechBuiltBySharan/mythkeel">Source on GitHub ↗</a></div></footer>
+</body></html>
