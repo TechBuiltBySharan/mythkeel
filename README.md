@@ -109,6 +109,17 @@ Both Wisphelm combinations completed this workload in approximately 35% less ela
 
 Wisphelm is the browser-control experiment we want to develop into an independently usable tool. GhostRun remains the test orchestration layer. Blood is an implementation option, not a reason to rewrite everything.
 
+### Browser-process reuse (standalone driver study)
+
+Each mode ran two counterbalanced 25-case batches, with a fresh isolated browser context/page per case. All 200 cases and 1,400 UI actions passed.
+
+| Standalone driver | Fresh process: 50 cases | Reused process: 50 cases |
+| --- | ---: | ---: |
+| Playwright | 18.47 s | 12.87 s |
+| Wisphelm experiment | 14.94 s | 7.05 s |
+
+Both improved with reuse; Wisphelm's own mode took 52.8% less elapsed time, and Playwright's 30.3% less. The native result is a local experiment; the driver harnesses have differing implementation/safeguard overhead and are not full GhostRun CLI measurements. [Methods, raw evidence and limitations](https://github.com/TechBuiltBySharan/ghostrun/blob/experiment/ghostrun-driver-comparison/docs/benchmarks/ghostrun-four-way/REUSE.md).
+
 ## What comes next
 - Equal-work batch and browser-session reuse studies.
 - Wider browser/action coverage, supported platforms and process isolation.
