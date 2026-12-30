@@ -24,7 +24,7 @@ for (const button of demoButtons) {
 const medians = { simple: [1.98, 1.66, 2.31, 0.49], complex: [5.80, 4.00, 6.45, 3.21] };
 const captions = { simple: 'Simple fixture · 8 trials per combination · lower is faster', complex: 'Complex fixture · 4 trials per combination · lower is faster' };
 const suiteButtons = [...document.querySelectorAll('[data-suite]')];
-const rows = [...document.querySelectorAll('.bench-row')];
+const rows = [...document.querySelectorAll('#benchmark-output .bench-row')];
 const benchCaption = document.getElementById('bench-caption');
 
 for (const button of suiteButtons) {

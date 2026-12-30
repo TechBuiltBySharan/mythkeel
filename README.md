@@ -94,6 +94,21 @@ The complex fixture deliberately exposed a failure in Wisphelm 0.0.3 when a dela
 - [Complex workload: failure, fix, benchmark and limits](https://github.com/TechBuiltBySharan/ghostrun/blob/experiment/ghostrun-driver-comparison/docs/benchmarks/ghostrun-four-way/COMPLEX.md)
 - [Follow product readiness and quality gates](https://github.com/TechBuiltBySharan/ghostrun/issues/61)
 
+### 100-case batch throughput (fresh browser per case)
+
+Each combination ran one named suite of 100 independent seven-action browser cases sequentially. All 400 cases and 2,800 UI steps passed; each combination had 100 fixture requests and 100 JUnit cases.
+
+| Runner + driver | 100-case elapsed | Cases/s |
+| --- | ---: | ---: |
+| Regular + Playwright | 227.20 s | 0.440 |
+| Regular + Wisphelm | 149.26 s | 0.670 |
+| Blood + Playwright | 389.54 s | 0.257 |
+| Blood + Wisphelm | 148.70 s | 0.672 |
+
+Both Wisphelm combinations completed this workload in approximately 35% less elapsed time than regular GhostRun + Playwright. Their elapsed times differed by about 0.4%; this single fixed-order batch cannot establish a meaningful runner performance advantage. One host, no browser reuse, no parallel cases, no memory ranking. [Full batch methodology, reproduction and raw results](https://github.com/TechBuiltBySharan/ghostrun/blob/experiment/ghostrun-driver-comparison/docs/benchmarks/ghostrun-four-way/BATCH.md).
+
+Wisphelm is the browser-control experiment we want to develop into an independently usable tool. GhostRun remains the test orchestration layer. Blood is an implementation option, not a reason to rewrite everything.
+
 ## What comes next
 - Equal-work batch and browser-session reuse studies.
 - Wider browser/action coverage, supported platforms and process isolation.
