@@ -57,6 +57,16 @@ The alternative runners and drivers are **source-built, opt-in experiments**. Th
 
 [Explore the driver comparison and build instructions](https://github.com/TechBuiltBySharan/ghostrun/tree/experiment/ghostrun-driver-comparison/experiments/regular-comparison).
 
+### Try the four-way demo
+
+The [Mythkeel chooser](https://github.com/TechBuiltBySharan/ghostrun/blob/experiment/ghostrun-driver-comparison/experiments/regular-comparison/MYTHKEEL.md) provides an interactive selection, a noninteractive `demo`, and a `doctor` preflight. It validates explicitly supplied, pinned local tools, uses a fresh private fixture project, and runs an actual 30-action API → browser → API suite. All four choices, intentional failure, JSON/JUnit and failure screenshots passed [the chooser CI](https://github.com/TechBuiltBySharan/ghostrun/actions/runs/52679813084). It does not install or update anything automatically, and does not accept real site targets or credentials.
+
+```bash
+python3 regular/experiments/regular-comparison/mythkeel.py choose
+```
+
+Follow the linked build instructions first. The helper is an experimental local demonstration, not a production installer.
+
 ## Why we're studying Blood
 
 [Blood](https://github.com/anomalyco/blood) is an independent, MIT-licensed native-compiling programming language developed by Anomaly. We are testing whether its native execution and small processes can reduce the orchestration overhead of QA tools. We do not claim affiliation or endorsement.
