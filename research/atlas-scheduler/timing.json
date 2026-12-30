@@ -1,0 +1,104 @@
+{
+  "machine": "AMD EPYC 7763 64-Core Processor",
+  "node": "v24.24.0",
+  "blood": "0.0.26",
+  "note": "Cold-process timings include OS spawn, stdin, JSON parse/encode, selection, stdout. Warm Node timings include same input/output and JSON overhead in the existing process; no IPC. Timings for one pure selector only, not full Atlas. 25 sequential, alternating order per case.",
+  "rows": [
+    {
+      "jobs": 100,
+      "dueCount": 14,
+      "inputBytes": 4867,
+      "results": {
+        "node-inline-reference-json": {
+          "n": 25,
+          "p50_ms": 0.0686,
+          "p95_ms": 0.8051
+        },
+        "node-inline-optimized-json": {
+          "n": 25,
+          "p50_ms": 0.0944,
+          "p95_ms": 1.5078
+        },
+        "node-inline-reference-object": {
+          "n": 25,
+          "p50_ms": 0.0187,
+          "p95_ms": 0.1422
+        },
+        "node-cold-mjs": {
+          "n": 25,
+          "p50_ms": 227.1625,
+          "p95_ms": 408.5927
+        },
+        "blood-cold-native": {
+          "n": 25,
+          "p50_ms": 7.9377,
+          "p95_ms": 16.3921
+        }
+      }
+    },
+    {
+      "jobs": 1000,
+      "dueCount": 93,
+      "inputBytes": 49388,
+      "results": {
+        "node-inline-reference-json": {
+          "n": 25,
+          "p50_ms": 0.5424,
+          "p95_ms": 2.1337
+        },
+        "node-inline-optimized-json": {
+          "n": 25,
+          "p50_ms": 0.7516,
+          "p95_ms": 1.8457
+        },
+        "node-inline-reference-object": {
+          "n": 25,
+          "p50_ms": 0.0378,
+          "p95_ms": 0.3572
+        },
+        "node-cold-mjs": {
+          "n": 25,
+          "p50_ms": 133.4592,
+          "p95_ms": 232.5858
+        },
+        "blood-cold-native": {
+          "n": 25,
+          "p50_ms": 4.3174,
+          "p95_ms": 14.1971
+        }
+      }
+    },
+    {
+      "jobs": 10000,
+      "dueCount": 1008,
+      "inputBytes": 503794,
+      "results": {
+        "node-inline-reference-json": {
+          "n": 25,
+          "p50_ms": 8.2332,
+          "p95_ms": 18.8014
+        },
+        "node-inline-optimized-json": {
+          "n": 25,
+          "p50_ms": 7.9972,
+          "p95_ms": 18.9982
+        },
+        "node-inline-reference-object": {
+          "n": 25,
+          "p50_ms": 0.431,
+          "p95_ms": 1.7729
+        },
+        "node-cold-mjs": {
+          "n": 25,
+          "p50_ms": 156.318,
+          "p95_ms": 285.193
+        },
+        "blood-cold-native": {
+          "n": 25,
+          "p50_ms": 8.8589,
+          "p95_ms": 15.5367
+        }
+      }
+    }
+  ]
+}

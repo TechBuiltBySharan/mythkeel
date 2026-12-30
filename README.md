@@ -14,7 +14,7 @@ Mythkeel brings together three independent developer tools for deterministic, lo
 | --- | --- | --- |
 | **[GhostRun](https://github.com/TechBuiltBySharan/ghostrun)** | Orchestrates browser, API and load tests; captures evidence; integrates with CI and AI agents via MCP. | Existing Node.js CLI; experimental Blood-native runner |
 | **[Wisphelm](https://github.com/TechBuiltBySharan/ghostrun/tree/experiment/wisphelm-blood/experiments/wisphelm-blood)** | A lightweight native browser controller using the Chrome DevTools Protocol (CDP). It drives Chromium, not a new browser rendering engine. | Experimental, Blood-native; verified Linux x86-64 local fixtures |
-| **[Atlas](https://github.com/TechBuiltBySharan/atlas)** | Simulates external provider APIs, virtual time, payment state, delayed or duplicate webhooks, and service failures. | Independent Node.js/TypeScript project; Blood scheduler research planned |
+| **[Atlas](https://github.com/TechBuiltBySharan/atlas)** | Simulates external provider APIs, virtual time, payment state, delayed or duplicate webhooks, and service failures. | Independent Node.js/TypeScript project; Blood selector studied; Node implementation retained |
 
 ```mermaid
 flowchart LR
@@ -73,7 +73,7 @@ Follow the linked build instructions first. The helper is an experimental local 
 
 [Blood](https://github.com/anomalyco/blood) is an independent, MIT-licensed native-compiling programming language developed by Anomaly. We are testing whether its native execution and small processes can reduce the orchestration overhead of QA tools. We do not claim affiliation or endorsement.
 
-Blood is still pre-alpha; its own [security guidance](https://github.com/anomalyco/blood/security) describes unaudited crypto/TLS and compiler limitations. We keep the established stack available, use bounded synthetic fixtures, and validate functionality before changing release defaults. Atlas's native scheduler is a proposed small experiment, not a rewrite or a released feature.
+Blood is still pre-alpha; its own [security guidance](https://github.com/anomalyco/blood/security) describes unaudited crypto/TLS and compiler limitations. We keep the established stack available, use bounded synthetic fixtures, and validate functionality before changing release defaults. Atlas's small native scheduler selection proof passed 21 parity fixtures, but the existing in-process Node selector was faster than a per-call native subprocess. We are retaining TypeScript; [read the study and reproduction files](https://github.com/TechBuiltBySharan/mythkeel/tree/main/research/atlas-scheduler).
 
 ### Measured results
 
@@ -113,7 +113,7 @@ Wisphelm is the browser-control experiment we want to develop into an independen
 - Equal-work batch and browser-session reuse studies.
 - Wider browser/action coverage, supported platforms and process isolation.
 - A three-tool synthetic payment flow: one order, delayed and duplicate callbacks, exactly one fulfillment, and evidence from GhostRun.
-- Atlas scheduler equivalence and performance research.
+- Profile the actual Atlas scheduler and optimize only where measurements justify it.
 
 This repository is a documentation hub, not another testing engine. Each project has its own releases, documentation, issue tracker, license and security guidance.
 

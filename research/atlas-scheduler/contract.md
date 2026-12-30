@@ -1,0 +1,15 @@
+# Atlas scheduler experiment (unreleased / local only)
+Current reference: Atlas main 355bdee; packages/core/src/store.ts flushDueWebhooks.
+This helper is a pure snapshot selector, not an implementation of webhook delivery. Node remains responsible for actual state mutation, claim, HTTP, signing, retry, persistence and provider state. No real provider credentials or calls.
+
+Input JSON: {"now": <integer ms>, "jobs": [{"id":"wh_unique","dueAt":<integer ms>,"status":"scheduled|sending|delivered|failed|dropped"}]}
+Output JSON: {"dueIds":[...]}.
+Input ordinal is the authoritative insertion order, matching Array.filter on currently scheduled webhooks. If more than one deadline crossed, do NOT reorder by dueAt. Copy jobs produced by duplicate rules have distinct IDs and must each be selected once. IDs must be unique, and status/time fields canonical; the caller validates these at ingress. Time is 0..2^53-1 to preserve JavaScript integer semantics. Synthetic fixtures use ascii IDs. Ignore event type/provider (not selector concerns). No mutation, no network, no system clock, no secrets.
+An empty result is valid. Exact deadline matches. Exclude sending/delivered/failed/dropped even if past due. Repeating same snapshot yields same result. A subsequent snapshot showing one ID sending or delivered excludes it. Duplicate IDs invalid contract, not silently deduplicated.
+Reference existing delivery is sequential over due IDs captured at flush start. Different overlapping flushes still need a claim guard at Node boundary; helper is not concurrency control. Node should check status again before executing HTTP and preserve authoritative state. Verify actual receiver count, not combined scheduled+delivered event totals.
+
+## Cases
+Handwritten fixtures: none, all future, current boundary, past, mixed terminal statuses, mixed deadlines and ties, duplicated provider event distinct IDs, active claim snapshot, JS safe integer boundary. Differential synthetic snapshots across 100, 1000, 10000 jobs with fixed seed, active/sending/terminal mix, sparse and dense due sets.
+Integration (existing phase1.test.ts): 3 failed simulated payments, then capture once; no capture webhook at 41999ms, exactly 2 receiver callbacks at 42000ms, still exactly 2 after further clock advance. Separate consumer fixture asserts exactly one fulfillment. No claims of actual payment provider parity beyond existing simulation.
+Integration phase2.test.ts: order/checkout, subscription lifecycle, WhatsApp Flow injection and crypto (remain Node), SQLite restart (remain Node), full pnpm typecheck/test and package smoke. Reuse versioned test artifacts.
+Measure CPU only after timing window ends: same fixture with identical outputs, same machine, pinned runtimes; separate setup, cold process incl JSON, warm same-process parse+selection. Record p50/p95, RSS, repetitions, versions, exit code and input/output hash. Compare equivalent TS linear scan, then persistent due index optimized TS vs Blood only if an index is worthwhile. Do not compare persistent optimized Blood against TS rebuilding a queue each time. No performance conclusions from source-only artifact.

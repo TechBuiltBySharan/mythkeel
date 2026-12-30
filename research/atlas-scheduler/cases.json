@@ -1,0 +1,11 @@
+[
+  {"name":"empty","input":{"now":10,"jobs":[]},"expect":[]},
+  {"name":"future","input":{"now":10,"jobs":[{"id":"wh_1","dueAt":11,"status":"scheduled"}]},"expect":[]},
+  {"name":"boundary","input":{"now":42,"jobs":[{"id":"wh_before","dueAt":41,"status":"scheduled"},{"id":"wh_at","dueAt":42,"status":"scheduled"},{"id":"wh_after","dueAt":43,"status":"scheduled"}]},"expect":["wh_before","wh_at"]},
+  {"name":"insertion-order","input":{"now":100,"jobs":[{"id":"wh_first","dueAt":80,"status":"scheduled"},{"id":"wh_second","dueAt":10,"status":"scheduled"},{"id":"wh_tie","dueAt":80,"status":"scheduled"}]},"expect":["wh_first","wh_second","wh_tie"]},
+  {"name":"status-mix","input":{"now":42,"jobs":[{"id":"wh_sending","dueAt":0,"status":"sending"},{"id":"wh_delivered","dueAt":0,"status":"delivered"},{"id":"wh_due","dueAt":0,"status":"scheduled"},{"id":"wh_failed","dueAt":0,"status":"failed"},{"id":"wh_dropped","dueAt":0,"status":"dropped"}]},"expect":["wh_due"]},
+  {"name":"intentional-duplicate-event-copy","input":{"now":42000,"jobs":[{"id":"wh_copy_1","dueAt":42000,"status":"scheduled"},{"id":"wh_copy_2","dueAt":42000,"status":"scheduled"}]},"expect":["wh_copy_1","wh_copy_2"]},
+  {"name":"one-copy-already-claimed","input":{"now":42000,"jobs":[{"id":"wh_copy_1","dueAt":42000,"status":"sending"},{"id":"wh_copy_2","dueAt":42000,"status":"scheduled"}]},"expect":["wh_copy_2"]},
+  {"name":"both-copies-delivered","input":{"now":42001,"jobs":[{"id":"wh_copy_1","dueAt":42000,"status":"delivered"},{"id":"wh_copy_2","dueAt":42000,"status":"delivered"}]},"expect":[]},
+  {"name":"safe-integer-boundary","input":{"now":9007199254740990,"jobs":[{"id":"wh_at","dueAt":9007199254740990,"status":"scheduled"},{"id":"wh_future","dueAt":9007199254740991,"status":"scheduled"}]},"expect":["wh_at"]}
+]

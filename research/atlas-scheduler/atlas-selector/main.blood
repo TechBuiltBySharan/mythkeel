@@ -1,0 +1,35 @@
+namespace atlas_selector
+
+@derive(std.Json)
+pub struct Job {
+    pub id: str
+    pub dueAt: u64
+    pub status: str
+}
+
+@derive(std.Json)
+pub struct Input {
+    pub now: u64
+    pub jobs: Vec<Job>
+}
+
+@derive(std.Json)
+pub struct Output {
+    pub dueIds: Vec<str>
+}
+
+pub fn due(input: Input) -> Output {
+    let ids: Vec<str> = []
+    for job in input.jobs {
+        if job.status == "scheduled" && job.dueAt <= input.now {
+            ids.push(job.id.clone())
+        }
+    }
+    Output { dueIds: ids }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let payload = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+    let input = std.json.decode<Input>(payload)?
+    std.sys.Stdio.write_out(std.json.encode(due(input)))?
+}
