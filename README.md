@@ -120,6 +120,10 @@ Each mode ran two counterbalanced 25-case batches, with a fresh isolated browser
 
 Both improved with reuse; Wisphelm's own mode took 52.8% less elapsed time, and Playwright's 30.3% less. The native result is a local experiment; the driver harnesses have differing implementation/safeguard overhead and are not full GhostRun CLI measurements. [Methods, raw evidence and limitations](https://github.com/TechBuiltBySharan/ghostrun/blob/experiment/ghostrun-driver-comparison/docs/benchmarks/ghostrun-four-way/REUSE.md).
 
+## Case studies
+
+- [RowLab: proving a CSV cleanup workflow with GhostRun](https://mythkeel.vercel.app/case-studies/rowlab/) — signed-out synthetic public sample; stale selector failed, corrected fixture passed nine checks, and an intentional CSV mismatch failed in no-AI CI mode. The page records precise scope and limits.
+
 ## What comes next
 - Equal-work batch and browser-session reuse studies.
 - Wider browser/action coverage, supported platforms and process isolation.
